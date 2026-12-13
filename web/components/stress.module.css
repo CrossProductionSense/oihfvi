@@ -1,0 +1,93 @@
+/* 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh */
+.panel {
+  flex: 1; padding: 21px var(--pad) 20px; display: flex; flex-direction: column;
+  font-size: 14px;
+}
+.summary, .caption { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.summary p { color: var(--grey); font-weight: 490; }
+.summary strong { display: block; margin-top: 4px; font-size: clamp(34px,3vw,46px); line-height: 1.07; font-weight: 560; letter-spacing: -.052em; }
+.prior { text-align: right; }
+.prior span { font-weight: 530; display: block; margin-top: 3px; font-size: 18px; letter-spacing: -.02em; }
+.plot { flex: 1; display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); margin: 14px 0 9px; min-height: 124px; }
+.plot button { display: flex; flex-direction: column; align-items: stretch; gap: 7px; justify-content: center; font-size: 12px; color: var(--grey); border-radius: 5px; padding-bottom: 3px; }
+.plot button[data-active=true] { background: #f5f5f2; color: var(--ink); }
+.plot button:hover, .plot button:focus-visible { background: #fff0e9; }
+.plot span { flex: 1; position: relative; background: linear-gradient(to bottom, transparent calc(50% - .5px), #c8cac3 calc(50% - .5px), #c8cac3 calc(50% + .5px), transparent calc(50% + .5px)); }
+.plot i { position: absolute; inset-inline: 24%; min-height: 2px; bottom: 50%; background: #363831; border-radius: 3px 3px 0 0; }
+.plot i[data-sign="-1"] { top: 50%; bottom: auto; border-radius: 0 0 3px 3px; background: #999c93; }
+.plot i[data-sign="0"] { bottom: calc(50% - 1px); background: #d3d5cd; }
+.plot button[data-best=true] i { background: var(--poppy); }
+.caption, .note { color: var(--grey); font-size: 12.5px; line-height: 1.45; }
+.caption { justify-content: flex-start; gap: 5px; flex-wrap: wrap; }
+.caption b { color: var(--ink); font-weight: 580; }
+.caption span { margin-left: auto; }
+.compact { display: none; }
+.table { margin: 15px 0 8px; border-collapse: collapse; text-align: right; font-size: 14px; }
+.table :is(td,th) { padding: 9px 0; border-top: 1px solid var(--rule); font-weight: 510; white-space: nowrap; }
+.table th:first-child { text-align: left; }
+.table thead th { font-weight: 460; color: var(--grey); font-size: 13px; }
+.table td:last-child { font-weight: 590; }
+.note + .note { margin-top: 4px; }
+@media (max-width: 590px) {
+  .panel { padding-block: 15px; font-size: 13px; }
+  .summary strong { font-size: 31px; }
+  .prior span { font-size: 16px; }
+  .caption, .note { font-size: 12px; }
+  .caption span { width: 100%; }
+  .wide { display: none; }
+  .compact { display: inline; }
+  .table { font-size: 13px; }
+  .table thead th,.plot button { font-size: 12px; }
+  .plot button { min-height: 132px; }
+  .plot i { inset-inline: 20%; }
+}
+.move {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  font: inherit; color: var(--ink); border-radius: 5px; margin: -6px -8px; padding: 6px 8px;
+}
+.move svg { color: var(--grey); }
+.move:hover, .move[aria-expanded=true] { background: #fff0e9; }
+.move[aria-expanded=true] svg { transform: rotate(180deg); }
+.change {
+  border-radius: 9px; background: #f6f6f3; margin-bottom: 10px;
+  padding: 14px 17px; font-size: 13px; font-variant-numeric: tabular-nums;
+}
+.change:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: inset 3px 0 0 var(--accent-ink);
+}
+.change h3 {
+  font-size: 15px; display: flex; align-items: baseline; justify-content: space-between;
+  font-weight: 550; gap: 8px; margin-bottom: 7px;
+}
+.change h3 strong { font-weight: 590; letter-spacing: -.02em; font-size: 18px; }
+.change table { width: 100%; border-collapse: collapse; text-align: right; }
+.change :is(th,td) { padding: 3px 0; font-weight: 500; }
+.change th { color: var(--grey); font-weight: 450; }
+.change th:first-child { text-align: left; }
+.change td { white-space: nowrap; }
+.missed {
+  display: grid; gap: 7px; justify-items: start;
+  border-top: 1px solid var(--rule); margin-top: 9px; padding-top: 10px;
+}
+.missed button {
+  display: inline-flex; align-items: center; gap: 5px; color: var(--ink); font-weight: 570;
+  margin: -5px 0; padding-block: 5px; border-radius: 3px;
+}
+.missed button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.missed p { color: var(--grey); line-height: 1.45; }
+@media (min-width: 1060px) {
+  .change:has(.fills) {
+    display: grid; grid-template-columns: 1fr 1fr; column-gap: 23px; align-items: start;
+  }
+  .change h3 { grid-column: 1 / -1; }
+  .fills { border-left: 1px solid var(--rule); padding: 4px 0 4px 22px; margin-block: 3px; }
+  .fills .missed:first-child { border: 0; margin: 0; padding: 0; }
+}
+@media (max-width: 590px) {
+  .change { padding: 12px; font-size: 12px; }
+  .change h3 { font-size: 13px; }
+  .change h3 strong { font-size: 15px; }
+  .change :is(td,th:not(:first-child)) { padding-left: 4px; }
+  .missed p { width: 100%; }
+}
